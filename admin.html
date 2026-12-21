@@ -373,7 +373,7 @@
 <header>
     <div class="header-brand">
         <h1>Dashboard Admin Prestasi Mahasiswa DTETI</h1>
-        <p>Departemen Teknik Elektro dan Teknologi Informasi — FT UGM • Data Awal: Baris Excel 5–200 (196 baris, sisanya dapat ditambah manual/import setelah verifikasi)</p>
+        <p>Departemen Teknik Elektro dan Teknologi Informasi — FT UGM • Sinkronisasi Otomatis Google Sheets</p>
     </div>
     <div class="header-actions">
         <button class="btn btn-save" onclick="manualSaveLocal()">💾 Simpan Lokal</button>
@@ -382,7 +382,7 @@
         <button class="btn btn-glass" onclick="document.getElementById('import-excel-input').click()">📤 Import Excel</button>
         <button class="btn btn-glass" onclick="exportCSV()">📄 Export CSV</button>
         <button class="btn btn-glass" onclick="exportJSON()">📥 Export JSON</button>
-        <button class="btn btn-glass" onclick="resetDataAwal()">↻ Reset 196 Baris</button>
+        <button class="btn btn-glass" onclick="autoSyncFromGas()">↻ Refresh Data</button>
         <button class="btn btn-amber" onclick="goToNewForm()">+ Tambah Prestasi</button>
     </div>
 </header>
@@ -526,7 +526,7 @@
                         <input type="text" id="f-no" placeholder="Otomatis jika kosong">
                     </div>
                     <div class="form-group">
-                        <label>PERBAIKAN G-DRIVE</label>
+                        <label>PERBAIKAN G-DRIVE / VERIFIKASI</label>
                         <input type="text" id="f-perbaikan" placeholder="Kode / catatan verifikasi">
                     </div>
                     <div class="form-group">
@@ -660,9 +660,9 @@
 <div id="gas-modal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,.55); z-index:9999; align-items:center; justify-content:center; padding:16px;">
     <div style="background:#fff; border-radius:12px; max-width:520px; width:100%; padding:20px; box-shadow:0 20px 40px rgba(0,0,0,.22);">
         <h3 style="margin-bottom:8px;">Koneksi Google Sheets (Apps Script)</h3>
-        <p style="font-size:0.84rem; color:#475569; margin-bottom:10px;">Tempel Web App URL (berakhiran <code>/exec</code>) dari Google Apps Script Anda untuk sinkronisasi dua arah.</p>
+        <p style="font-size:0.84rem; color:#475569; margin-bottom:10px;">Tempel Web App URL (berakhiran <code>/exec</code>) dari Google Apps Script Anda untuk sinkronisasi.</p>
         <input type="url" id="gas-url-input" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:10px; font-size:16px;">
-        <div id="gas-status" style="font-size:0.82rem; color:#475569; margin-bottom:14px;">Status: Belum terhubung</div>
+        <div id="gas-status" style="font-size:0.82rem; color:#475569; margin-bottom:14px;">Status: Terhubung default</div>
         <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;">
             <button class="btn btn-outline btn-sm" onclick="closeGasModal()">Tutup</button>
             <button class="btn btn-save btn-sm" onclick="saveAndSyncGas()">Simpan &amp; Tarik Data</button>
@@ -673,18 +673,15 @@
 <script>
     const STORAGE_KEY = "dteti_prestasi_admin_v1";
     const GAS_URL_KEY = "DTETI_PRESTASI_GAS_URL";
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbzgn8XL9mjQ5JGt_Qy4jBbkTD-5xDfueEZ-Shf_24WMM0KszrLT_jTXs84ju99frzrU/exec";
 
-    // ============================================================
-    // TEMPELKAN BARIS `const INITIAL_DATA = [...];` DARI FILE LAMA
-    // ============================================================
     const INITIAL_DATA = [];
 
     let allRecords = [];
     let currentPage = 1;
     let pageSize = 20;
     let pendingDeleteIdx = -1;
-    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbzgn8XL9mjQ5JGt_Qy4jBbkTD-5xDfueEZ-Shf_24WMM0KszrLT_jTXs84ju99frzrU/exec";
-let GAS_URL = safeGetStorage(GAS_URL_KEY) || DEFAULT_GAS_URL;
+    let GAS_URL = safeGetStorage(GAS_URL_KEY) || DEFAULT_GAS_URL;
     let chartInstances = {};
 
     function safeGetStorage(key) {
@@ -735,14 +732,6 @@ let GAS_URL = safeGetStorage(GAS_URL_KEY) || DEFAULT_GAS_URL;
     function manualSaveLocal() {
         saveData();
         showToast(`Tersimpan! ${allRecords.length} data disimpan di browser.`);
-    }
-
-    function resetDataAwal() {
-        if (!confirm("Kembalikan ke 196 data awal dari Excel (baris 5–200)? Perubahan lokal akan diganti.")) return;
-        allRecords = JSON.parse(JSON.stringify(INITIAL_DATA));
-        saveData();
-        refreshAll();
-        showToast("Berhasil reset ke 196 data awal Excel.");
     }
 
     function populateTahunFilter() {
@@ -820,7 +809,7 @@ let GAS_URL = safeGetStorage(GAS_URL_KEY) || DEFAULT_GAS_URL;
                 const tgl = (r.tglMulai || r.tglSelesai) ? `${escHtml(r.tglMulai || "-")} s.d. ${escHtml(r.tglSelesai || "-")}` : "-";
                 return `
                     <tr>
-                        <td><strong>No. ${escHtml(r.no || "-")}</strong><br><small style="color:#64748b">${r.excelRow ? "Baris " + r.excelRow : "Input Baru"}</small>${r.perbaikanGDrive ? `<br><small style="color:#0d9488">G-Drive: ${escHtml(r.perbaikanGDrive)}</small>` : ""}</td>
+                        <td><strong>No. ${escHtml(r.no || "-")}</strong><br><small style="color:#64748b">${r.excelRow ? "Baris " + r.excelRow : "Input Baru"}</small>${r.perbaikanGDrive ? `<br><small style="color:#0d9488">Verif: ${escHtml(r.perbaikanGDrive)}</small>` : ""}</td>
                         <td><strong>${escHtml(r.nama)}</strong><br><small>${escHtml(r.prodi || "-")}</small><br><small style="color:#64748b">${escHtml(r.nim || "-")}</small></td>
                         <td><strong>${escHtml(r.namaLomba)}</strong><br><small style="color:#64748b">Tahun: ${escHtml(r.tahun || "-")}</small></td>
                         <td><span class="badge ${tClass}">${escHtml(r.tingkat || "-")}</span><br><strong>${escHtml(r.prestasi || "-")}</strong>${r.penjelasanLain ? `<br><small>${escHtml(r.penjelasanLain)}</small>` : ""}</td>
@@ -1173,24 +1162,49 @@ let GAS_URL = safeGetStorage(GAS_URL_KEY) || DEFAULT_GAS_URL;
         document.getElementById("gas-modal").style.display = "flex";
     }
     function closeGasModal() { document.getElementById("gas-modal").style.display = "none"; }
+
     async function saveAndSyncGas() {
         const url = document.getElementById("gas-url-input").value.trim();
         const st = document.getElementById("gas-status");
-        if (!url.includes("/exec")) { st.textContent = "Pastikan URL berakhiran /exec"; return; }
+        if (!url.includes("/exec")) {
+            st.textContent = "Pastikan URL berakhiran /exec";
+            return;
+        }
         GAS_URL = url;
         safeSetStorage(GAS_URL_KEY, url);
-        st.textContent = "Menghubungi Google Sheets...";
+        st.textContent = "Menghubungi & menarik data dari Google Sheets...";
         try {
-            const res = await fetch(url);
+            const res = await fetch(url + "?action=all");
             const json = await res.json();
             if (json.status === "ok" && Array.isArray(json.rows)) {
-                st.textContent = `Terhubung! Ditemukan ${json.rows.length} baris di Google Sheets.`;
-                showToast("Koneksi Google Sheets aktif.");
+                allRecords = json.rows;
+                saveData();
+                refreshAll();
+                st.textContent = `Berhasil! ${json.rows.length} data dari Google Sheets sudah dimuat.`;
+                showToast(`Berhasil memuat ${json.rows.length} data terbaru.`);
             } else {
                 st.textContent = "Gagal membaca response dari Apps Script.";
             }
         } catch (err) {
             st.textContent = "Gagal: " + err.message;
+        }
+    }
+
+    async function autoSyncFromGas() {
+        if (!GAS_URL || !GAS_URL.includes("/exec")) return;
+        try {
+            showToast("Menarik data terbaru dari Google Sheets...");
+            const res = await fetch(GAS_URL + "?action=all");
+            const json = await res.json();
+            if (json.status === "ok" && Array.isArray(json.rows)) {
+                allRecords = json.rows;
+                saveData();
+                refreshAll();
+                showToast(`Otomatis sinkron! ${allRecords.length} data dimuat.`);
+            }
+        } catch (err) {
+            console.warn("Gagal auto-sync:", err);
+            showToast("Mode offline: menampilkan data tersimpan lokal.");
         }
     }
 
@@ -1201,29 +1215,11 @@ let GAS_URL = safeGetStorage(GAS_URL_KEY) || DEFAULT_GAS_URL;
         renderSummary();
     }
 
-    async function autoSyncFromGas() {
-    if (!GAS_URL || !GAS_URL.includes("/exec")) return;
-    try {
-        showToast("Menyinkronkan data terbaru dari Google Sheets...");
-        const res = await fetch(GAS_URL);
-        const json = await res.json();
-        if (json.status === "ok" && Array.isArray(json.rows) && json.rows.length > 0) {
-            allRecords = json.rows;
-            saveData();
-            refreshAll();
-            showToast(`Terhubung! ${allRecords.length} data terbaru dimuat.`);
-        }
-    } catch (err) {
-        console.warn("Gagal auto-sync:", err);
-        showToast("Mode offline: menampilkan data tersimpan lokal.");
-    }
-}
-
-window.addEventListener("DOMContentLoaded", () => {
-    loadData();
-    refreshAll();
-    autoSyncFromGas();
-});
+    window.addEventListener("DOMContentLoaded", () => {
+        loadData();
+        refreshAll();
+        autoSyncFromGas();
+    });
 </script>
 </body>
 </html>
