@@ -38,160 +38,101 @@
     }
 
     .container {
-      max-width: 1080px;
+      max-width: 1140px;
       margin: 0 auto;
     }
 
     header {
       background: linear-gradient(135deg, #1e3a8a, #2563eb);
       color: #fff;
-      padding: 28px 32px;
+      padding: 26px 30px;
       border-radius: var(--radius);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       box-shadow: 0 4px 14px rgba(30, 64, 175, 0.2);
     }
 
     header h1 {
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       margin-bottom: 6px;
     }
 
     header p {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       opacity: 0.92;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 0;
-    }
-
-    .tab-btn {
-      background: transparent;
-      border: none;
-      padding: 12px 20px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      border-bottom: 3px solid transparent;
-      margin-bottom: -2px;
-      transition: all 0.2s;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .tab-btn:hover {
-      color: var(--primary);
-    }
-
-    .tab-btn.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-    }
-
-    .badge {
-      background: var(--primary-light);
-      color: var(--primary);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .tab-content {
-      display: none;
-    }
-
-    .tab-content.active {
-      display: block;
     }
 
     .card {
       background: var(--card);
       border-radius: var(--radius);
-      padding: 28px;
+      padding: 24px 28px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
       border: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .card h2 {
-      font-size: 1.2rem;
-      margin-bottom: 6px;
+      font-size: 1.18rem;
+      margin-bottom: 4px;
       color: var(--text);
     }
 
     .card-desc {
       font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .section-label {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--primary);
       font-weight: 700;
-      margin: 20px 0 12px;
+      margin: 18px 0 12px;
       padding-bottom: 6px;
       border-bottom: 1px solid var(--border);
     }
 
-    .section-label:first-of-type {
-      margin-top: 0;
-    }
+    .section-label:first-of-type { margin-top: 0; }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      gap: 14px;
     }
 
     @media (max-width: 640px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
+      .grid { grid-template-columns: 1fr; }
       body { padding: 12px; }
-      .card { padding: 20px; }
+      .card { padding: 18px; }
     }
 
     .form-group {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
+    .form-group.full { grid-column: 1 / -1; }
 
     label {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--text);
     }
 
-    label .req {
-      color: var(--danger);
-    }
+    label .req { color: var(--danger); }
 
     .helper-text {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
-      margin-top: 2px;
     }
 
     input, select, textarea {
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--text);
       background: #fff;
       transition: border-color 0.2s, box-shadow 0.2s;
@@ -205,93 +146,60 @@
 
     textarea {
       resize: vertical;
-      min-height: 75px;
+      min-height: 70px;
     }
 
     .alert {
-      padding: 14px 16px;
+      padding: 12px 16px;
       border-radius: 8px;
-      font-size: 0.9rem;
-      margin-bottom: 18px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
       display: none;
       border-left: 4px solid;
     }
 
     .alert.show { display: block; }
-    .alert-warning {
-      background: var(--warning-bg);
-      color: var(--warning);
-      border-left-color: var(--warning);
-    }
-    .alert-success {
-      background: var(--success-bg);
-      color: var(--success);
-      border-left-color: var(--success);
-    }
-    .alert-danger {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border-left-color: var(--danger);
-    }
+    .alert-warning { background: var(--warning-bg); color: var(--warning); border-left-color: var(--warning); }
+    .alert-success { background: var(--success-bg); color: var(--success); border-left-color: var(--success); }
+    .alert-danger { background: var(--danger-bg); color: var(--danger); border-left-color: var(--danger); }
+    .alert-info { background: var(--primary-light); color: var(--primary); border-left-color: var(--primary); }
 
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 24px;
+      gap: 10px;
+      margin-top: 20px;
     }
 
     .btn {
-      padding: 11px 22px;
+      padding: 10px 20px;
       border-radius: 8px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
       border: none;
       transition: all 0.2s;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .btn-sm {
-      padding: 6px 10px;
+      padding: 5px 10px;
       font-size: 0.78rem;
       border-radius: 6px;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
+    .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
-    .btn-primary:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-    }
+    .btn-success { background: var(--success); color: #fff; }
     .btn-success:hover { background: #166534; }
-    .btn-success:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
+    .btn-success:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .btn-secondary {
-      background: #e2e8f0;
-      color: var(--text);
-    }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
     .btn-secondary:hover { background: #cbd5e1; }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--primary);
-      border: 1px solid var(--primary);
-    }
-    .btn-outline:hover { background: var(--primary-light); }
 
     .btn-fix {
       background: #fff7ed;
@@ -300,65 +208,38 @@
     }
     .btn-fix:hover { background: #ffedd5; }
 
-    .success-box {
-      display: none;
-      text-align: center;
-      padding: 30px 20px;
+    .btn-danger {
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fca5a5;
     }
+    .btn-danger:hover { background: var(--danger-bg); }
 
-    .success-box.show { display: block; }
-
-    .success-icon {
-      width: 60px;
-      height: 60px;
-      background: var(--success-bg);
-      color: var(--success);
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      margin-bottom: 14px;
+    .btn-danger-solid {
+      background: var(--danger);
+      color: #fff;
     }
+    .btn-danger-solid:hover { background: #991b1b; }
 
     .niu-box {
       background: #eff6ff;
       border: 1px solid #bfdbfe;
       border-radius: 10px;
       padding: 18px;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
-      align-items: center;
-    }
-
-    .toolbar input {
-      flex: 1;
-      min-width: 200px;
-    }
-
-    .toolbar select {
-      min-width: 140px;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
 
     th, td {
       text-align: left;
-      padding: 12px 10px;
+      padding: 10px 8px;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
     }
@@ -367,16 +248,17 @@
       background: #f8fafc;
       color: var(--muted);
       font-weight: 700;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.03em;
+      white-space: nowrap;
     }
 
     .verify-check-label {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--text);
       cursor: pointer;
@@ -384,418 +266,232 @@
     }
 
     .verify-check-label input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       accent-color: var(--success);
       cursor: pointer;
     }
 
-    .status-pill {
+    .verified-badge {
       display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .status-sent {
       background: var(--success-bg);
       color: var(--success);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.3;
     }
 
-    .status-local {
-      background: var(--warning-bg);
-      color: var(--warning);
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 4px;
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--muted);
+    .link-bukti {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
     }
-
-    .note-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 16px;
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-top: 16px;
-    }
-
-    @media print {
-      header, .tabs, .toolbar, .btn-row, .note-box, .niu-box {
-        display: none !important;
-      }
-      body {
-        background: #fff;
-        padding: 0;
-      }
-      .card {
-        box-shadow: none;
-        border: none;
-        padding: 0;
-      }
-    }
+    .link-bukti:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <h1>Portal Pelaporan Prestasi Mahasiswa</h1>
-      <p>Kirim data prestasi Anda dengan mudah. Setiap laporan yang dikirim akan otomatis tersimpan di riwayat perangkat ini agar Anda tidak menginput data yang sama dua kali.</p>
+      <p>Cek, verifikasi, perbaiki, atau tambahkan data prestasi mahasiswa langsung dalam satu halaman.</p>
     </header>
 
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="form-tab">
-        Form Input Prestasi
-      </button>
-      <button class="tab-btn" data-tab="history-tab">
-        Riwayat Input Saya <span class="badge" id="historyCount">0</span>
-      </button>
-    </div>
+    <!-- BAGIAN 1: CEK & VERIFIKASI DATA DI GOOGLE SHEET -->
+    <div class="card">
+      <h2>1. Cek, Verifikasi, Edit &amp; Hapus Data (Google Sheet)</h2>
+      <p class="card-desc">Masukkan <strong>6 digit NIU</strong> untuk melihat seluruh data prestasi di Google Sheet. Data yang sudah diverifikasi akan otomatis terkunci.</p>
 
-    <!-- TAB 1: FORM INPUT -->
-    <div id="form-tab" class="tab-content active">
-      <div class="card">
-        <div id="formContainer">
-          <h2>Input Data Prestasi Baru</h2>
-          <p class="card-desc">Pastikan data yang dimasukkan sesuai dengan sertifikat atau bukti resmi. Riwayat input bersifat <em>read-only</em> (tidak dapat diedit/dihapus).</p>
-
-          <div id="dupAlert" class="alert alert-warning">
-            <strong>Peringatan Duplikat!</strong> Data lomba dengan <strong>Nama Lomba dan Tahun</strong> tersebut sudah pernah Anda kirim sebelumnya dari perangkat ini. Silakan cek tab <strong>Riwayat Input Saya</strong> agar tidak menginput ulang data yang sama.
-          </div>
-
-          <div id="errorAlert" class="alert alert-danger"></div>
-
-          <form id="prestasiForm" autocomplete="on">
-            <div class="section-label">Identitas Mahasiswa</div>
-            <div class="grid">
-              <div class="form-group">
-                <label for="nama">Nama Lengkap <span class="req">*</span></label>
-                <input type="text" id="nama" name="nama" placeholder="Contoh: Budi Santoso" required />
-              </div>
-              <div class="form-group">
-                <label for="nim">NIM <span class="req">*</span></label>
-                <input type="text" id="nim" name="nim" placeholder="Contoh: 230101001" required />
-              </div>
-              <div class="form-group">
-                <label for="prodi">Program Studi <span class="req">*</span></label>
-                <select id="prodi" name="prodi" required>
-                  <option value="">-- Pilih Program Studi --</option>
-                  <option value="Sarjana TE">Sarjana TE</option>
-                  <option value="Sarjana TI">Sarjana TI</option>
-                  <option value="Sarjana TB">Sarjana TB</option>
-                  <option value="Magister TE">Magister TE</option>
-                  <option value="Magister TI">Magister TI</option>
-                  <option value="Doktor TE">Doktor TE</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="email">Email <span class="req">*</span></label>
-                <input type="email" id="email" name="email" placeholder="Contoh: budi@kampus.ac.id" required />
-              </div>
-            </div>
-
-            <div class="section-label">Detail Prestasi / Lomba</div>
-            <div class="grid">
-              <div class="form-group full">
-                <label for="namaLomba">Nama Lomba / Kompetisi / Kegiatan <span class="req">*</span></label>
-                <input type="text" id="namaLomba" name="namaLomba" placeholder="Contoh: Gemastik XVII - Divisi Pemrograman" required />
-              </div>
-              <div class="form-group">
-                <label for="lokasiLomba">Lokasi Lomba <span class="req">*</span></label>
-                <input type="text" id="lokasiLomba" name="lokasiLomba" placeholder="Contoh: Yogyakarta / Daring (Online)" required />
-              </div>
-              <div class="form-group">
-                <label for="tanggalLomba">Tanggal Lomba <span class="req">*</span></label>
-                <input type="date" id="tanggalLomba" name="tanggalLomba" required />
-              </div>
-              <div class="form-group">
-                <label for="tahun">Tahun <span class="req">*</span></label>
-                <input type="number" id="tahun" name="tahun" min="2000" max="2100" value="2026" required />
-              </div>
-              <div class="form-group">
-                <label for="kategori">Kategori Prestasi <span class="req">*</span></label>
-                <select id="kategori" name="kategori" required>
-                  <option value="">-- Pilih Kategori --</option>
-                  <option value="Akademik">Akademik</option>
-                  <option value="Non-Akademik">Non-Akademik</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="jenisKepesertaan">Jenis Kepesertaan <span class="req">*</span></label>
-                <select id="jenisKepesertaan" name="jenisKepesertaan" required>
-                  <option value="">-- Pilih Jenis Kepesertaan --</option>
-                  <option value="Individu">Individu</option>
-                  <option value="Tim Internal 1 Prodi">Tim Internal 1 Prodi</option>
-                  <option value="Tim Internal Lintas Prodi">Tim Internal Lintas Prodi</option>
-                  <option value="Tim Lintas Prodi">Tim Lintas Prodi</option>
-                  <option value="Tim Lintas Fakultas">Tim Lintas Fakultas</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="tingkat">Tingkat <span class="req">*</span></label>
-                <select id="tingkat" name="tingkat" required>
-                  <option value="">-- Pilih Tingkat --</option>
-                  <option value="Lokal / Regional">Lokal / Regional</option>
-                  <option value="Nasional">Nasional</option>
-                  <option value="Internasional">Internasional</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="peringkat">Peringkat / Capaian <span class="req">*</span></label>
-                <select id="peringkat" name="peringkat" required>
-                  <option value="">-- Pilih Peringkat / Capaian --</option>
-                  <option value="Juara 1">Juara 1</option>
-                  <option value="Juara 2">Juara 2</option>
-                  <option value="Juara 3">Juara 3</option>
-                  <option value="Medali Emas">Medali Emas</option>
-                  <option value="Medali Perak">Medali Perak</option>
-                  <option value="Medali Perunggu">Medali Perunggu</option>
-                  <option value="Capaian Lainnya (tuliskan)">Capaian Lainnya (tuliskan)</option>
-                </select>
-              </div>
-              <div class="form-group" id="capaianLainnyaGroup" style="display: none;">
-                <label for="capaianLainnya">Tuliskan Capaian Lainnya <span class="req">*</span></label>
-                <input type="text" id="capaianLainnya" name="capaianLainnya" placeholder="Misal: Best of..." />
-              </div>
-              <div class="form-group">
-                <label for="penyelenggara">Penyelenggara <span class="req">*</span></label>
-                <input type="text" id="penyelenggara" name="penyelenggara" placeholder="Contoh: Kemendikbudristek" required />
-              </div>
-              <div class="form-group full">
-                <label for="linkBukti">Link Sertifikat / Bukti (Google Drive / URL)</label>
-                <input type="url" id="linkBukti" name="linkBukti" placeholder="Sajikan link G-Drive anda yang berisi foto event, sertifikat, dan bukti lain (buka akses siapa saja yg memiliki link)" />
-                <span class="helper-text">Pastikan pengaturan akses folder/file G-Drive sudah disetel ke <em>"Siapa saja yang memiliki link"</em>.</span>
-              </div>
-              <div class="form-group full">
-                <label for="keterangan">Keterangan Tambahan (Opsional)</label>
-                <textarea id="keterangan" name="keterangan" placeholder="Misal: Anggota tim, dosen pembimbing, dll."></textarea>
-              </div>
-            </div>
-
-            <div class="btn-row">
-              <button type="submit" class="btn btn-primary" id="submitBtn">
-                Kirim Data Prestasi
-              </button>
-              <button type="button" class="btn btn-secondary" id="resetLombaBtn">
-                Bersihkan Detail Lomba
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <div id="successBox" class="success-box">
-          <div class="success-icon">&#10003;</div>
-          <h2>Data Prestasi Berhasil Dicatat!</h2>
-          <p id="successMsg" style="color: var(--muted); margin: 8px 0 20px;"></p>
-          <div class="btn-row" style="justify-content: center;">
-            <button type="button" class="btn btn-primary" id="inputLainBtn">
-              Input Data Prestasi Lain
-            </button>
-            <button type="button" class="btn btn-outline" id="lihatRiwayatBtn">
-              Lihat Riwayat Input Saya
-            </button>
-          </div>
+      <div class="niu-box">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <input type="text" id="niuInput" maxlength="6" pattern="\d{6}" placeholder="Masukkan 6 digit NIU (misal: 515111)" style="max-width:260px;" />
+          <button type="button" class="btn btn-primary" id="cekNiuBtn">Cek Data di Sheet</button>
         </div>
       </div>
+
+      <div id="niuResult"></div>
     </div>
 
-    <!-- TAB 2: RIWAYAT INPUT SAYA -->
-    <div id="history-tab" class="tab-content">
-      <div class="card">
-        <!-- FITUR CEK DATA DI GOOGLE SHEET BERDASARKAN NIU + VERIFIKASI PER LOMBA -->
-        <div class="niu-box">
-          <strong style="color:#1e40af; font-size:0.98rem;">Cek &amp; Verifikasi Data Saya di Google Sheet (Berdasarkan NIU)</strong>
-          <p style="font-size:0.85rem; color:#475569; margin:4px 0 12px;">
-            Masukkan <strong>6 digit NIU</strong> Anda untuk menampilkan daftar prestasi di Google Sheet. Beri tanda centang pada setiap lomba jika datanya <strong>sudah benar</strong>, atau klik tombol <strong>Perbaiki</strong> jika ada yang perlu diubah.
-          </p>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-            <input type="text" id="niuInput" maxlength="6" pattern="\d{6}" placeholder="Contoh: 123456" style="max-width:200px;" />
-            <button type="button" class="btn btn-primary" id="cekNiuBtn">Cek Data di Sheet</button>
-          </div>
-          <div id="niuResult" style="margin-top:12px;"></div>
-        </div>
+    <!-- BAGIAN 2: FORM INPUT / PERBAIKAN DATA -->
+    <div class="card" id="formCard">
+      <h2 id="formTitle">2. Input Data Prestasi Baru</h2>
+      <p class="card-desc" id="formDesc">Pastikan data yang dimasukkan sesuai dengan sertifikat atau bukti resmi.</p>
 
-        <h2>Riwayat Input Saya (Tersimpan di Perangkat)</h2>
-        <p class="card-desc">Daftar seluruh prestasi yang pernah Anda kirim melalui browser &amp; perangkat ini. Data bersifat <em>read-only</em> agar aman dan tidak berubah.</p>
-
-        <div class="toolbar">
-          <input type="text" id="searchInput" placeholder="Cari nama lomba, lokasi, penyelenggara, atau peringkat..." />
-          <select id="filterTahun">
-            <option value="">Semua Tahun</option>
-          </select>
-          <select id="filterKategori">
-            <option value="">Semua Kategori</option>
-            <option value="Akademik">Akademik</option>
-            <option value="Non-Akademik">Non-Akademik</option>
-          </select>
-          <select id="filterJenis">
-            <option value="">Semua Kepesertaan</option>
-            <option value="Individu">Individu</option>
-            <option value="Tim Internal 1 Prodi">Tim Internal 1 Prodi</option>
-            <option value="Tim Internal Lintas Prodi">Tim Internal Lintas Prodi</option>
-            <option value="Tim Lintas Prodi">Tim Lintas Prodi</option>
-            <option value="Tim Lintas Fakultas">Tim Lintas Fakultas</option>
-          </select>
-          <select id="filterTingkat">
-            <option value="">Semua Tingkat</option>
-            <option value="Lokal / Regional">Lokal / Regional</option>
-            <option value="Nasional">Nasional</option>
-            <option value="Internasional">Internasional</option>
-          </select>
-          <button type="button" class="btn btn-outline" onclick="window.print()">
-            Cetak Bukti
-          </button>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>No</th>
-                <th>Waktu Input</th>
-                <th>Nama Lomba &amp; Penyelenggara</th>
-                <th>Lokasi Lomba</th>
-                <th>Tanggal Lomba</th>
-                <th>Kategori &amp; Kepesertaan</th>
-                <th>Tahun</th>
-                <th>Tingkat</th>
-                <th>Peringkat</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="historyBody"></tbody>
-          </table>
-        </div>
-
-        <div id="emptyState" class="empty-state" style="display: none;">
-          Belum ada riwayat input prestasi di perangkat ini.
-        </div>
-
-        <div class="note-box">
-          <strong>Catatan:</strong> Riwayat ini disimpan otomatis di penyimpanan lokal browser (<code>localStorage</code>) perangkat Anda. Jika Anda membuka tautan ini dari perangkat atau browser lain (misalnya berpindah dari laptop ke HP), riwayat yang tampil hanya data yang pernah diinput dari perangkat tersebut.
-        </div>
+      <div id="editModeBanner" class="alert alert-info">
+        <strong>Mode Perbaikan Data:</strong> Anda sedang mengedit data yang sudah ada di Google Sheet. Klik <strong>Simpan Perbaikan</strong> untuk memperbarui baris tersebut, atau klik <strong>Batal Edit</strong> untuk kembali ke mode input baru.
       </div>
+
+      <div id="formAlert" class="alert"></div>
+
+      <form id="prestasiForm" autocomplete="on">
+        <div class="section-label">Identitas Mahasiswa</div>
+        <div class="grid">
+          <div class="form-group">
+            <label for="nama">Nama Lengkap <span class="req">*</span></label>
+            <input type="text" id="nama" name="nama" placeholder="Contoh: Budi Santoso" required />
+          </div>
+          <div class="form-group">
+            <label for="nim">NIM <span class="req">*</span></label>
+            <input type="text" id="nim" name="nim" placeholder="Contoh: 23/515111/TK/56590" required />
+          </div>
+          <div class="form-group">
+            <label for="prodi">Program Studi <span class="req">*</span></label>
+            <select id="prodi" name="prodi" required>
+              <option value="">-- Pilih Program Studi --</option>
+              <option value="Sarjana TE">Sarjana TE</option>
+              <option value="Sarjana TI">Sarjana TI</option>
+              <option value="Sarjana TB">Sarjana TB</option>
+              <option value="Magister TE">Magister TE</option>
+              <option value="Magister TI">Magister TI</option>
+              <option value="Doktor TE">Doktor TE</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="Contoh: budi@mail.ugm.ac.id" required />
+          </div>
+        </div>
+
+        <div class="section-label">Detail Prestasi / Lomba</div>
+        <div class="grid">
+          <div class="form-group full">
+            <label for="namaLomba">Nama Lomba / Kompetisi / Kegiatan <span class="req">*</span></label>
+            <input type="text" id="namaLomba" name="namaLomba" placeholder="Contoh: Gemastik XVII - Divisi Pemrograman" required />
+          </div>
+          <div class="form-group">
+            <label for="lokasiLomba">Lokasi Lomba <span class="req">*</span></label>
+            <input type="text" id="lokasiLomba" name="lokasiLomba" placeholder="Contoh: Yogyakarta / Daring" required />
+          </div>
+          <div class="form-group">
+            <label for="tanggalLomba">Tanggal Lomba <span class="req">*</span></label>
+            <input type="date" id="tanggalLomba" name="tanggalLomba" required />
+          </div>
+          <div class="form-group">
+            <label for="tahun">Tahun <span class="req">*</span></label>
+            <input type="number" id="tahun" name="tahun" min="2000" max="2100" value="2026" required />
+          </div>
+          <div class="form-group">
+            <label for="kategori">Kategori Prestasi <span class="req">*</span></label>
+            <select id="kategori" name="kategori" required>
+              <option value="">-- Pilih Kategori --</option>
+              <option value="Akademik">Akademik</option>
+              <option value="Non-Akademik">Non-Akademik</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="jenisKepesertaan">Jenis Kepesertaan <span class="req">*</span></label>
+            <select id="jenisKepesertaan" name="jenisKepesertaan" required>
+              <option value="">-- Pilih Jenis Kepesertaan --</option>
+              <option value="Individu">Individu</option>
+              <option value="Tim Internal 1 Prodi">Tim Internal 1 Prodi</option>
+              <option value="Tim Internal Lintas Prodi">Tim Internal Lintas Prodi</option>
+              <option value="Tim Lintas Prodi">Tim Lintas Prodi</option>
+              <option value="Tim Lintas Fakultas">Tim Lintas Fakultas</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="tingkat">Tingkat <span class="req">*</span></label>
+            <select id="tingkat" name="tingkat" required>
+              <option value="">-- Pilih Tingkat --</option>
+              <option value="Lokal / Regional">Lokal / Regional</option>
+              <option value="Nasional">Nasional</option>
+              <option value="Internasional">Internasional</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="peringkat">Peringkat / Capaian <span class="req">*</span></label>
+            <select id="peringkat" name="peringkat" required>
+              <option value="">-- Pilih Peringkat / Capaian --</option>
+              <option value="Juara 1">Juara 1</option>
+              <option value="Juara 2">Juara 2</option>
+              <option value="Juara 3">Juara 3</option>
+              <option value="Medali Emas">Medali Emas</option>
+              <option value="Medali Perak">Medali Perak</option>
+              <option value="Medali Perunggu">Medali Perunggu</option>
+              <option value="Capaian Lainnya (tuliskan)">Capaian Lainnya (tuliskan)</option>
+            </select>
+          </div>
+          <div class="form-group" id="capaianLainnyaGroup" style="display: none;">
+            <label for="capaianLainnya">Tuliskan Capaian Lainnya <span class="req">*</span></label>
+            <input type="text" id="capaianLainnya" name="capaianLainnya" placeholder="Misal: Best of..." />
+          </div>
+          <div class="form-group">
+            <label for="penyelenggara">Penyelenggara <span class="req">*</span></label>
+            <input type="text" id="penyelenggara" name="penyelenggara" placeholder="Contoh: Kemendikbudristek" required />
+          </div>
+          <div class="form-group full">
+            <label for="linkBukti">Link Sertifikat / Bukti (Google Drive / URL)</label>
+            <input type="url" id="linkBukti" name="linkBukti" placeholder="https://drive.google.com/..." />
+            <span class="helper-text">Pastikan akses G-Drive disetel ke <em>"Siapa saja yang memiliki link"</em>.</span>
+          </div>
+          <div class="form-group full">
+            <label for="keterangan">Keterangan Tambahan (Opsional)</label>
+            <textarea id="keterangan" name="keterangan" placeholder="Misal: Anggota tim, dosen pembimbing, dll."></textarea>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary" id="submitBtn">Kirim Data Prestasi</button>
+          <button type="button" class="btn btn-secondary" id="cancelEditBtn" style="display: none;">Batal Edit</button>
+          <button type="button" class="btn btn-secondary" id="resetLombaBtn">Bersihkan Detail Lomba</button>
+        </div>
+      </form>
     </div>
   </div>
 
   <script>
     // ============================================================
-    // KONFIGURASI GOOGLE APPS SCRIPT (OPSIONAL)
-    // Tempelkan Web App URL dari Google Apps Script di dalam tanda kutip.
+    // TEMPELKAN WEB APP URL GOOGLE APPS SCRIPT (@gmail.com) DI SINI
     // ============================================================
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzgn8XL9mjQ5JGt_Qy4jBbkTD-5xDfueEZ-Shf_24WMM0KszrLT_jTXs84ju99frzrU/exec";
- 
-    const STORAGE_KEY_RECORDS = "prestasi_mhs_records_v1";
-    const STORAGE_KEY_PROFILE = "prestasi_mhs_profile_v1";
 
-    // Tab Navigation
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
+    let editingItem = null; // null = mode input baru, object = mode edit
 
-    function switchTab(tabId) {
-      document.querySelectorAll(".tab-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === tabId);
-      });
-      document.querySelectorAll(".tab-content").forEach(c => {
-        c.classList.toggle("active", c.id === tabId);
-      });
-      if (tabId === "history-tab") {
-        renderHistory();
-      }
-    }
-
-    // Dynamic "Capaian Lainnya (tuliskan)" field
     const peringkatEl = document.getElementById("peringkat");
     const capaianLainnyaGroup = document.getElementById("capaianLainnyaGroup");
     const capaianLainnyaEl = document.getElementById("capaianLainnya");
+    const formAlert = document.getElementById("formAlert");
+    const editModeBanner = document.getElementById("editModeBanner");
+    const formTitle = document.getElementById("formTitle");
+    const submitBtn = document.getElementById("submitBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
 
-    function toggleCapaianLainnya() {
+    function showFormAlert(type, message) {
+      formAlert.className = `alert alert-${type} show`;
+      formAlert.innerHTML = message;
+      formAlert.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text || "";
+      return div.innerHTML;
+    }
+
+    peringkatEl.addEventListener("change", () => {
       const isOther = peringkatEl.value === "Capaian Lainnya (tuliskan)";
       capaianLainnyaGroup.style.display = isOther ? "flex" : "none";
       capaianLainnyaEl.required = isOther;
-      if (!isOther) {
-        capaianLainnyaEl.value = "";
-      } else {
-        capaianLainnyaEl.focus();
-      }
+      if (!isOther) capaianLainnyaEl.value = "";
+    });
+
+    function exitEditMode() {
+      editingItem = null;
+      editModeBanner.classList.remove("show");
+      formTitle.textContent = "2. Input Data Prestasi Baru";
+      submitBtn.textContent = "Kirim Data Prestasi";
+      cancelEditBtn.style.display = "none";
     }
 
-    peringkatEl.addEventListener("change", toggleCapaianLainnya);
-
-    // Storage Helpers
-    function getRecords() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY_RECORDS)) || [];
-      } catch {
-        return [];
-      }
-    }
-
-    function saveRecords(records) {
-      localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(records));
-      updateBadge();
-    }
-
-    function getProfile() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY_PROFILE)) || null;
-      } catch {
-        return null;
-      }
-    }
-
-    function saveProfile(profile) {
-      localStorage.setItem(STORAGE_KEY_PROFILE, JSON.stringify(profile));
-    }
-
-    function loadProfileToForm() {
-      const profile = getProfile();
-      if (!profile) return;
-      if (profile.nama) document.getElementById("nama").value = profile.nama;
-      if (profile.nim) document.getElementById("nim").value = profile.nim;
-      if (profile.prodi) document.getElementById("prodi").value = profile.prodi;
-      if (profile.email) document.getElementById("email").value = profile.email;
-    }
-
-    function updateBadge() {
-      document.getElementById("historyCount").textContent = getRecords().length;
-    }
-
-    function normalizeText(str) {
-      return (str || "").toString().trim().toLowerCase().replace(/\s+/g, " ");
-    }
-
-    function checkDuplicate(namaLomba, tahun) {
-      const records = getRecords();
-      const targetName = normalizeText(namaLomba);
-      const targetYear = String(tahun).trim();
-      return records.some(r =>
-        normalizeText(r.namaLomba) === targetName &&
-        String(r.tahun).trim() === targetYear
-      );
-    }
-
-    // Real-time duplicate check
-    const namaLombaEl = document.getElementById("namaLomba");
-    const tahunEl = document.getElementById("tahun");
-    const dupAlert = document.getElementById("dupAlert");
-    const errorAlert = document.getElementById("errorAlert");
-
-    function updateDupWarning() {
-      const isDup = namaLombaEl.value.trim() && checkDuplicate(namaLombaEl.value, tahunEl.value);
-      dupAlert.classList.toggle("show", Boolean(isDup));
-    }
-
-    namaLombaEl.addEventListener("input", updateDupWarning);
-    tahunEl.addEventListener("input", updateDupWarning);
-
-    // Clear only competition details
     function clearLombaFields() {
       document.getElementById("namaLomba").value = "";
       document.getElementById("lokasiLomba").value = "";
@@ -811,14 +507,21 @@
       document.getElementById("penyelenggara").value = "";
       document.getElementById("linkBukti").value = "";
       document.getElementById("keterangan").value = "";
-      dupAlert.classList.remove("show");
-      errorAlert.classList.remove("show");
     }
 
-    document.getElementById("resetLombaBtn").addEventListener("click", clearLombaFields);
+    document.getElementById("resetLombaBtn").addEventListener("click", () => {
+      clearLombaFields();
+      formAlert.classList.remove("show");
+    });
 
-    // Helper untuk mengisi ulang form saat tombol "Perbaiki" diklik
-    function fillFormForFix(item) {
+    cancelEditBtn.addEventListener("click", () => {
+      exitEditMode();
+      clearLombaFields();
+      formAlert.classList.remove("show");
+    });
+
+    function fillFormForEdit(item) {
+      editingItem = item;
       document.getElementById("nama").value = item.nama || "";
       document.getElementById("nim").value = item.nim || "";
       document.getElementById("prodi").value = item.prodi || "";
@@ -852,24 +555,27 @@
         peringkatEl.value = "";
       }
 
-      document.getElementById("successBox").classList.remove("show");
-      document.getElementById("formContainer").style.display = "block";
-      switchTab("form-tab");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      editModeBanner.classList.add("show");
+      formTitle.textContent = "2. Perbaiki Data Prestasi";
+      submitBtn.textContent = "Simpan Perbaikan";
+      cancelEditBtn.style.display = "inline-flex";
+      formAlert.classList.remove("show");
+      document.getElementById("formCard").scrollIntoView({ behavior: "smooth" });
     }
 
-    // Form Submit
+    // SUBMIT: Input Baru atau Simpan Perbaikan (Edit)
     document.getElementById("prestasiForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      errorAlert.classList.remove("show");
+      formAlert.classList.remove("show");
 
-      const peringkatVal = peringkatEl.value;
-      const finalPeringkat = peringkatVal === "Capaian Lainnya (tuliskan)"
+      const finalPeringkat = peringkatEl.value === "Capaian Lainnya (tuliskan)"
         ? capaianLainnyaEl.value.trim()
-        : peringkatVal;
+        : peringkatEl.value;
 
-      const data = {
-        id: "PR-" + Date.now(),
+      const payload = {
+        action: editingItem ? "edit" : "create",
+        id: editingItem ? (editingItem.id || "") : ("PR-" + Date.now()),
+        rowNumber: editingItem ? editingItem.rowNumber : undefined,
         timestamp: new Date().toLocaleString("id-ID"),
         nama: document.getElementById("nama").value.trim(),
         nim: document.getElementById("nim").value.trim(),
@@ -885,177 +591,44 @@
         peringkat: finalPeringkat,
         penyelenggara: document.getElementById("penyelenggara").value.trim(),
         linkBukti: document.getElementById("linkBukti").value.trim(),
-        keterangan: document.getElementById("keterangan").value.trim(),
-        status: "Lokal"
+        keterangan: document.getElementById("keterangan").value.trim()
       };
 
-      if (checkDuplicate(data.namaLomba, data.tahun)) {
-        dupAlert.classList.add("show");
-        dupAlert.scrollIntoView({ behavior: "smooth", block: "center" });
-        return;
-      }
-
-      const submitBtn = document.getElementById("submitBtn");
       submitBtn.disabled = true;
-      submitBtn.textContent = "Menyimpan...";
+      submitBtn.textContent = editingItem ? "Menyimpan Perbaikan..." : "Mengirim...";
 
-      // Save profile for auto-fill next time
-      saveProfile({
-        nama: data.nama,
-        nim: data.nim,
-        prodi: data.prodi,
-        email: data.email
-      });
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
 
-      let sentToSheet = false;
-      if (SCRIPT_URL && SCRIPT_URL.startsWith("http")) {
-        try {
-          await fetch(SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(data)
-          });
-          sentToSheet = true;
-          data.status = "Terkirim";
-        } catch (err) {
-          console.error("Gagal kirim ke Google Sheets:", err);
-          data.status = "Lokal";
-        }
+        const wasEdit = Boolean(editingItem);
+        exitEditMode();
+        clearLombaFields();
+        showFormAlert(
+          "success",
+          wasEdit
+            ? "<strong>Perbaikan tersimpan!</strong> Silakan klik <em>Cek Data di Sheet</em> kembali untuk melihat hasil pembaruan."
+            : "<strong>Data terkirim!</strong> Data prestasi baru berhasil dikirim ke Google Sheet."
+        );
+      } catch (err) {
+        showFormAlert("danger", "Gagal terhubung ke Google Sheet. Silakan coba lagi.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = editingItem ? "Simpan Perbaikan" : "Kirim Data Prestasi";
       }
-
-      const records = getRecords();
-      records.unshift(data);
-      saveRecords(records);
-
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Kirim Data Prestasi";
-
-      document.getElementById("formContainer").style.display = "none";
-      document.getElementById("successBox").classList.add("show");
-      document.getElementById("successMsg").textContent = sentToSheet
-        ? "Data telah terkirim ke Google Sheets dan otomatis tersimpan di riwayat perangkat Anda."
-        : "Data telah tersimpan di riwayat lokal perangkat Anda (belum terhubung ke URL Google Sheets).";
     });
 
-    // After submit buttons
-    document.getElementById("inputLainBtn").addEventListener("click", () => {
-      clearLombaFields();
-      loadProfileToForm();
-      document.getElementById("successBox").classList.remove("show");
-      document.getElementById("formContainer").style.display = "block";
-      document.getElementById("namaLomba").focus();
-    });
-
-    document.getElementById("lihatRiwayatBtn").addEventListener("click", () => {
-      clearLombaFields();
-      loadProfileToForm();
-      document.getElementById("successBox").classList.remove("show");
-      document.getElementById("formContainer").style.display = "block";
-      switchTab("history-tab");
-    });
-
-    // History Rendering & Filtering
-    const searchInput = document.getElementById("searchInput");
-    const filterTahun = document.getElementById("filterTahun");
-    const filterKategori = document.getElementById("filterKategori");
-    const filterJenis = document.getElementById("filterJenis");
-    const filterTingkat = document.getElementById("filterTingkat");
-
-    searchInput.addEventListener("input", renderHistory);
-    filterTahun.addEventListener("change", renderHistory);
-    filterKategori.addEventListener("change", renderHistory);
-    filterJenis.addEventListener("change", renderHistory);
-    filterTingkat.addEventListener("change", renderHistory);
-
-    function populateYearFilter(records) {
-      const currentVal = filterTahun.value;
-      const years = [...new Set(records.map(r => r.tahun).filter(Boolean))].sort((a, b) => b - a);
-      filterTahun.innerHTML = '<option value="">Semua Tahun</option>';
-      years.forEach(y => {
-        const opt = document.createElement("option");
-        opt.value = y;
-        opt.textContent = y;
-        filterTahun.appendChild(opt);
-      });
-      filterTahun.value = currentVal;
-    }
-
-    function escapeHtml(text) {
-      const div = document.createElement("div");
-      div.textContent = text || "";
-      return div.innerHTML;
-    }
-
-    function renderHistory() {
-      const records = getRecords();
-      populateYearFilter(records);
-
-      const q = normalizeText(searchInput.value);
-      const y = filterTahun.value;
-      const k = filterKategori.value;
-      const j = filterJenis.value;
-      const t = filterTingkat.value;
-
-      const filtered = records.filter(r => {
-        const matchQ = !q ||
-          normalizeText(r.namaLomba).includes(q) ||
-          normalizeText(r.lokasiLomba).includes(q) ||
-          normalizeText(r.penyelenggara).includes(q) ||
-          normalizeText(r.peringkat).includes(q) ||
-          normalizeText(r.nama).includes(q) ||
-          normalizeText(r.kategori).includes(q) ||
-          normalizeText(r.jenisKepesertaan).includes(q);
-        const matchY = !y || String(r.tahun) === y;
-        const matchK = !k || r.kategori === k;
-        const matchJ = !j || r.jenisKepesertaan === j;
-        const matchT = !t || r.tingkat === t;
-        return matchQ && matchY && matchK && matchJ && matchT;
-      });
-
-      const tbody = document.getElementById("historyBody");
-      const emptyState = document.getElementById("emptyState");
-      tbody.innerHTML = "";
-
-      if (filtered.length === 0) {
-        emptyState.style.display = "block";
-        return;
-      }
-
-      emptyState.style.display = "none";
-      filtered.forEach((r, idx) => {
-        const tr = document.createElement("tr");
-        const statusClass = r.status === "Terkirim" ? "status-sent" : "status-local";
-        const statusLabel = r.status === "Terkirim" ? "Terkirim ke Sheets" : "Tersimpan Lokal";
-        tr.innerHTML = `
-          <td>${idx + 1}</td>
-          <td style="white-space: nowrap; font-size: 0.82rem; color: var(--muted);">${escapeHtml(r.timestamp)}</td>
-          <td>
-            <strong>${escapeHtml(r.namaLomba)}</strong><br />
-            <span style="font-size: 0.82rem; color: var(--muted);">${escapeHtml(r.penyelenggara)}</span>
-          </td>
-          <td>${escapeHtml(r.lokasiLomba || "-")}</td>
-          <td style="white-space: nowrap;">${escapeHtml(r.tanggalLomba || "-")}</td>
-          <td>
-            <strong>${escapeHtml(r.kategori || "-")}</strong><br />
-            <span style="font-size: 0.82rem; color: var(--muted);">${escapeHtml(r.jenisKepesertaan || "-")}</span>
-          </td>
-          <td>${escapeHtml(r.tahun)}</td>
-          <td>${escapeHtml(r.tingkat)}</td>
-          <td>${escapeHtml(r.peringkat)}</td>
-          <td><span class="status-pill ${statusClass}">${statusLabel}</span></td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    // FITUR CEK DATA DI GOOGLE SHEET BERDASARKAN NIU + CHECKLIST VERIFIKASI PER LOMBA
-    document.getElementById("cekNiuBtn").addEventListener("click", async () => {
+    // CEK DATA DI GOOGLE SHEET
+    async function loadNiuData() {
       const niu = document.getElementById("niuInput").value.trim();
       const resultBox = document.getElementById("niuResult");
 
       if (!SCRIPT_URL || !SCRIPT_URL.startsWith("http")) {
-        resultBox.innerHTML = '<div class="alert alert-warning show">URL Google Apps Script belum diisi pada konfigurasi HTML (variabel <code>SCRIPT_URL</code>).</div>';
+        resultBox.innerHTML = '<div class="alert alert-warning show">URL Google Apps Script belum diisi pada variabel <code>SCRIPT_URL</code>.</div>';
         return;
       }
 
@@ -1081,34 +654,67 @@
         }
 
         const sheetItems = json.data;
+        const unverifiedCount = sheetItems.filter(r => !String(r.tanggalVerifikasi || "").trim()).length;
 
-        const rowsHtml = sheetItems.map((r, i) => `
-          <tr>
-            <td>${i + 1}</td>
-            <td><strong>${escapeHtml(r.nama)}</strong><br><span style="font-size:0.8rem;color:#64748b;">${escapeHtml(r.nim)}</span></td>
-            <td><strong>${escapeHtml(r.namaLomba)}</strong><br><span style="font-size:0.8rem;color:#64748b;">${escapeHtml(r.penyelenggara)}</span></td>
-            <td>${escapeHtml(r.lokasiLomba || "-")}</td>
-            <td style="white-space: nowrap;">${escapeHtml(r.tanggalLomba || "-")}</td>
-            <td><strong>${escapeHtml(r.kategori || "-")}</strong><br><span style="font-size:0.8rem;color:#64748b;">${escapeHtml(r.jenisKepesertaan || "-")}</span></td>
-            <td>${escapeHtml(r.tahun)}</td>
-            <td>${escapeHtml(r.tingkat)}</td>
-            <td>${escapeHtml(r.peringkat)}</td>
-            <td style="min-width: 160px;">
-              <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-start;">
-                <label class="verify-check-label">
-                  <input type="checkbox" class="row-verify-check" data-index="${i}" />
-                  <span>Data sudah benar</span>
-                </label>
-                <button type="button" class="btn btn-sm btn-fix row-fix-btn" data-index="${i}">
-                  Perbaiki
-                </button>
-              </div>
-            </td>
-          </tr>
-        `).join("");
+        const rowsHtml = sheetItems.map((r, i) => {
+          const isVerified = Boolean(String(r.tanggalVerifikasi || "").trim());
+          const buktiHtml = r.linkBukti
+            ? `<a href="${escapeHtml(r.linkBukti)}" target="_blank" rel="noopener noreferrer" class="link-bukti">Lihat Bukti</a>`
+            : `<span style="color:#94a3b8;">-</span>`;
+
+          const verifyHtml = isVerified
+            ? `<span class="verified-badge">&#10003; Terverifikasi<br><span style="font-weight:500;font-size:0.7rem;">${escapeHtml(r.tanggalVerifikasi)}</span></span>`
+            : `<label class="verify-check-label">
+                 <input type="checkbox" class="row-verify-check" data-index="${i}" />
+                 <span>Data sudah benar</span>
+               </label>`;
+
+          return `
+            <tr>
+              <td>${i + 1}</td>
+              <td><strong>${escapeHtml(r.nama)}</strong><br><span style="font-size:0.78rem;color:#64748b;">${escapeHtml(r.nim)}</span></td>
+              <td><strong>${escapeHtml(r.namaLomba)}</strong><br><span style="font-size:0.78rem;color:#64748b;">${escapeHtml(r.penyelenggara)}</span></td>
+              <td>${escapeHtml(r.lokasiLomba || "-")}</td>
+              <td style="white-space: nowrap;">${escapeHtml(r.tanggalLomba || "-")}</td>
+              <td>${escapeHtml(r.tahun || "-")}</td>
+              <td><strong>${escapeHtml(r.kategori || "-")}</strong><br><span style="font-size:0.78rem;color:#64748b;">${escapeHtml(r.jenisKepesertaan || "-")}</span></td>
+              <td>${escapeHtml(r.tingkat || "-")}</td>
+              <td>${escapeHtml(r.peringkat || "-")}</td>
+              <td>${buktiHtml}</td>
+              <td style="min-width: 175px;">
+                <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-start;">
+                  ${verifyHtml}
+                  <div class="action-group" data-row-actions="${i}">
+                    <button type="button" class="btn btn-sm btn-fix row-fix-btn" data-index="${i}">Perbaiki</button>
+                    <button type="button" class="btn btn-sm btn-danger row-del-btn" data-index="${i}">Hapus</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        const verifyBoxHtml = unverifiedCount > 0 ? `
+          <div id="verifikasiBox" style="margin-top:14px; padding:14px 16px; background:#fef3c7; border:1px solid #fcd34d; border-radius:8px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+            <div>
+              <strong style="color:#92400e; font-size:0.9rem;">Simpan Verifikasi</strong>
+              <p style="font-size:0.8rem; color:#78350f; margin-top:2px;">
+                Tercentang: <strong id="checkedCount">0</strong> dari <strong>${unverifiedCount}</strong> lomba yang belum terverifikasi.
+              </p>
+            </div>
+            <button type="button" class="btn btn-success" id="verifikasiBtn" disabled>
+              &#10003; Simpan Verifikasi Data
+            </button>
+          </div>
+          <div id="verifikasiStatus" style="margin-top:10px;"></div>
+        ` : `
+          <div class="alert alert-success show" style="margin-top:14px; margin-bottom:0;">
+            <strong>Semua data sudah terverifikasi.</strong> Tidak perlu verifikasi ulang.
+          </div>
+        `;
 
         resultBox.innerHTML = `
-          <div class="alert alert-success show" style="margin-bottom:10px;">
+          <div class="alert alert-success show" style="margin-bottom:8px;">
             Ditemukan <strong>${sheetItems.length}</strong> data prestasi untuk NIU <strong>${escapeHtml(niu)}</strong>.
           </div>
           <div class="table-wrap">
@@ -1118,122 +724,134 @@
                   <th>No</th>
                   <th>Nama &amp; NIM</th>
                   <th>Nama Lomba &amp; Penyelenggara</th>
-                  <th>Lokasi Lomba</th>
-                  <th>Tanggal Lomba</th>
-                  <th>Kategori &amp; Kepesertaan</th>
+                  <th>Lokasi</th>
+                  <th>Tanggal</th>
                   <th>Tahun</th>
+                  <th>Kategori &amp; Kepesertaan</th>
                   <th>Tingkat</th>
                   <th>Peringkat</th>
-                  <th>Verifikasi Lomba</th>
+                  <th>Bukti</th>
+                  <th>Verifikasi &amp; Aksi</th>
                 </tr>
               </thead>
               <tbody>${rowsHtml}</tbody>
             </table>
           </div>
-
-          <div id="verifikasiBox" style="margin-top:16px; padding:16px; background:#fef3c7; border:1px solid #fcd34d; border-radius:8px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
-            <div>
-              <strong style="color:#92400e; font-size:0.92rem;">Simpan Verifikasi Mahasiswa (Wajib)</strong>
-              <p style="font-size:0.82rem; color:#78350f; margin-top:2px;">
-                Tercentang: <strong id="checkedCount">0</strong> dari <strong>${sheetItems.length}</strong> lomba. Klik tombol di kanan untuk menyimpan tanggal verifikasi ke Google Sheet.
-              </p>
-            </div>
-            <button type="button" class="btn btn-success" id="verifikasiBtn" disabled>
-              &#10003; Simpan Verifikasi Data
-            </button>
-          </div>
-          <div id="verifikasiStatus" style="margin-top:10px;"></div>
+          ${verifyBoxHtml}
         `;
 
+        // Tombol Edit (Perbaiki)
+        resultBox.querySelectorAll(".row-fix-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.index);
+            fillFormForEdit(sheetItems[idx]);
+          });
+        });
+
+        // Tombol Hapus 2 Langkah
+        resultBox.querySelectorAll(".row-del-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.index);
+            const item = sheetItems[idx];
+            const actionWrap = resultBox.querySelector(`[data-row-actions="${idx}"]`);
+            actionWrap.innerHTML = `
+              <button type="button" class="btn btn-sm btn-danger-solid confirm-del-btn">Yakin Hapus?</button>
+              <button type="button" class="btn btn-sm btn-secondary cancel-del-btn">Batal</button>
+            `;
+
+            actionWrap.querySelector(".cancel-del-btn").addEventListener("click", () => loadNiuData());
+
+            actionWrap.querySelector(".confirm-del-btn").addEventListener("click", async (ev) => {
+              ev.target.disabled = true;
+              ev.target.textContent = "Menghapus...";
+              try {
+                await fetch(SCRIPT_URL, {
+                  method: "POST",
+                  mode: "no-cors",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    action: "delete",
+                    id: item.id || "",
+                    rowNumber: item.rowNumber
+                  })
+                });
+                setTimeout(() => loadNiuData(), 800);
+              } catch (err) {
+                alert("Gagal menghapus data. Silakan coba lagi.");
+                loadNiuData();
+              }
+            });
+          });
+        });
+
+        // Checkbox & Simpan Verifikasi
         const checkboxes = resultBox.querySelectorAll(".row-verify-check");
         const checkedCountEl = document.getElementById("checkedCount");
         const verifikasiBtn = document.getElementById("verifikasiBtn");
         const verifikasiStatus = document.getElementById("verifikasiStatus");
 
-        function updateCheckCount() {
-          const checked = [...checkboxes].filter(cb => cb.checked).length;
-          checkedCountEl.textContent = checked;
-          verifikasiBtn.disabled = checked === 0;
+        if (verifikasiBtn) {
+          checkboxes.forEach(cb => {
+            cb.addEventListener("change", () => {
+              const checked = [...checkboxes].filter(c => c.checked).length;
+              checkedCountEl.textContent = checked;
+              verifikasiBtn.disabled = checked === 0;
+            });
+          });
+
+          verifikasiBtn.addEventListener("click", async () => {
+            const verifiedItems = [...checkboxes]
+              .filter(cb => cb.checked)
+              .map(cb => {
+                const r = sheetItems[Number(cb.dataset.index)];
+                return { id: r.id || "", rowNumber: r.rowNumber };
+              });
+
+            if (verifiedItems.length === 0) return;
+
+            verifikasiBtn.disabled = true;
+            verifikasiBtn.textContent = "Menyimpan...";
+
+            const tanggalVerifikasi = new Date().toLocaleString("id-ID", {
+              day: "2-digit", month: "2-digit", year: "numeric",
+              hour: "2-digit", minute: "2-digit", second: "2-digit"
+            });
+
+            try {
+              await fetch(SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  action: "verifikasi",
+                  niu: niu,
+                  tanggalVerifikasi: tanggalVerifikasi,
+                  items: verifiedItems
+                })
+              });
+
+              verifikasiStatus.innerHTML = `<div class="alert alert-success show" style="margin-bottom:0;">Verifikasi tersimpan pada <strong>${escapeHtml(tanggalVerifikasi)}</strong>. Memuat ulang...</div>`;
+              setTimeout(() => loadNiuData(), 1000);
+            } catch (err) {
+              verifikasiBtn.disabled = false;
+              verifikasiBtn.textContent = "✓ Simpan Verifikasi Data";
+              verifikasiStatus.innerHTML = `<div class="alert alert-danger show" style="margin-bottom:0;">Gagal menyimpan verifikasi.</div>`;
+            }
+          });
         }
-
-        checkboxes.forEach(cb => {
-          cb.addEventListener("change", updateCheckCount);
-        });
-
-        // Tombol "Perbaiki" per baris lomba
-        resultBox.querySelectorAll(".row-fix-btn").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const idx = Number(btn.dataset.index);
-            fillFormForFix(sheetItems[idx]);
-          });
-        });
-
-        // Kirim verifikasi hanya untuk lomba yang dicentang
-        verifikasiBtn.addEventListener("click", async () => {
-          const verifiedItems = [...checkboxes]
-            .filter(cb => cb.checked)
-            .map(cb => {
-              const r = sheetItems[Number(cb.dataset.index)];
-              return {
-                id: r.id || "",
-                namaLomba: r.namaLomba || "",
-                tahun: r.tahun || ""
-              };
-            });
-
-          if (verifiedItems.length === 0) return;
-
-          verifikasiBtn.disabled = true;
-          verifikasiBtn.textContent = "Menyimpan Verifikasi...";
-
-          const tanggalVerifikasi = new Date().toLocaleString("id-ID", {
-            day: "2-digit",
-            month: "2-digit",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit"
-          });
-
-          try {
-            await fetch(SCRIPT_URL, {
-              method: "POST",
-              mode: "no-cors",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                action: "verifikasi",
-                niu: niu,
-                tanggalVerifikasi: tanggalVerifikasi,
-                items: verifiedItems
-              })
-            });
-
-            verifikasiBtn.textContent = "Verifikasi Tersimpan";
-            verifikasiStatus.innerHTML = `
-              <div class="alert alert-success show" style="margin-bottom:0;">
-                <strong>Terima kasih!</strong> Sebanyak <strong>${verifiedItems.length}</strong> data lomba telah tercatat terverifikasi di Google Sheet pada <strong>${escapeHtml(tanggalVerifikasi)}</strong>.
-              </div>
-            `;
-          } catch (err) {
-            verifikasiBtn.disabled = false;
-            verifikasiBtn.textContent = "✓ Simpan Verifikasi Data";
-            verifikasiStatus.innerHTML = `
-              <div class="alert alert-danger show" style="margin-bottom:0;">
-                Gagal mengirim verifikasi ke Google Sheet. Silakan coba lagi.
-              </div>
-            `;
-          }
-        });
 
       } catch (err) {
         resultBox.innerHTML = '<div class="alert alert-danger show">Gagal terhubung ke Google Sheet. Pastikan Web App sudah di-deploy dengan akses "Anyone".</div>';
       }
-    });
+    }
 
-    // Init
-    loadProfileToForm();
-    updateBadge();
-    renderHistory();
+    document.getElementById("cekNiuBtn").addEventListener("click", loadNiuData);
+    document.getElementById("niuInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        loadNiuData();
+      }
+    });
   </script>
 </body>
 </html>
