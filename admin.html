@@ -369,7 +369,41 @@
     </style>
 </head>
 <body>
+<!-- OVERLAY LOGIN ADMIN PRESTASI -->
+<div id="loginOverlay" style="
+  position: fixed; inset: 0; z-index: 99999;
+  background: linear-gradient(135deg, #0f172a, #1e3a8a);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+">
+  <div style="
+    background: #ffffff; border-radius: 14px; padding: 32px;
+    width: 100%; max-width: 380px; box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    text-align: center;
+  ">
+    <h2 style="margin: 0 0 6px; color: #0f172a; font-size: 1.35rem;">Login Admin Prestasi</h2>
+    <p style="margin: 0 0 22px; color: #64748b; font-size: 0.9rem;">Masukkan username dan password untuk memuat data dari Google Sheets.</p>
 
+    <input type="text" id="loginUser" placeholder="Username" autocomplete="off" style="
+      width: 100%; padding: 11px 14px; margin-bottom: 12px;
+      border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box;
+    " />
+    <input type="password" id="loginPass" placeholder="Password" style="
+      width: 100%; padding: 11px 14px; margin-bottom: 14px;
+      border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box;
+    " />
+
+    <div id="loginError" style="display:none; color:#b91c1c; background:#fee2e2; padding:8px 12px; border-radius:6px; font-size:0.85rem; margin-bottom:12px;">
+      Username atau password salah!
+    </div>
+
+    <button type="button" id="btnLoginPrestasi" onclick="cekLoginDanMuatData()" style="
+      width: 100%; padding: 12px; border: none; border-radius: 8px;
+      background: #1e40af; color: #fff; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer;
+    ">Masuk</button>
+  </div>
+</div>
 <header>
     <div class="header-brand">
         <h1>Dashboard Admin Prestasi Mahasiswa DTETI</h1>
@@ -1223,6 +1257,56 @@
         refreshAll();
         autoSyncFromGas();
     });
+</script>
+    <script>
+  const PRESTASI_API_URL = "URL_EXEC_PRESTASI_ANDA";
+
+  async function cekLoginDanMuatData() {
+    const u = document.getElementById("loginUser").value.trim();
+    const p = document.getElementById("loginPass").value;
+    const err = document.getElementById("loginError");
+    const btn = document.getElementById("btnLoginPrestasi");
+
+    if (!u || !p) {
+      err.textContent = "Username dan password wajib diisi.";
+      err.style.display = "block";
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Memeriksa & memuat data...";
+    err.style.display = "none";
+
+    try {
+      const url = `${PRESTASI_API_URL}?action=all&user=${encodeURIComponent(u)}&pass=${encodeURIComponent(p)}`;
+      const res = await fetch(url);
+      const data = await res.json();
+
+      if (data.status === "ok" && Array.isArray(data.rows)) {
+        // Lolos login! Sembunyikan layar login
+        document.getElementById("loginOverlay").style.display = "none";
+        
+        // Kirim data ke fungsi render tabel bawaan admin.html Prestasi Anda
+        if (typeof onPrestasiLoaded === "function") {
+          onPrestasiLoaded(data.rows);
+        }
+      } else {
+        err.textContent = "Username atau password salah!";
+        err.style.display = "block";
+      }
+    } catch (e) {
+      err.textContent = "Gagal terhubung ke server Google Sheets.";
+      err.style.display = "block";
+      console.error(e);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Masuk";
+    }
+  }
+
+  document.getElementById("loginPass").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") cekLoginDanMuatData();
+  });
 </script>
 </body>
 </html>
